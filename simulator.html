@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Football Athletic Performance Simulator | Chuck Anderson</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/site.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark site-nav">
+        <div class="container"><a class="navbar-brand fw-bold" href="index.html">CHUCK ANDERSON</a><a
+                class="nav-link text-white" href="interests.html">Back to Interests</a></div>
+    </nav>
+    <main class="container page-wrap">
+        <p class="eyebrow">INTERACTIVE PROJECT</p>
+        <h1 class="page-title">Football Athletic Performance Simulator</h1>
+        <p class="lead">Enter the information you have. Every measurement is optional except age, position, and current
+            level. The simulator will use only the data you provide.</p>
+        <div class="alert alert-light border"><strong>Important:</strong> This is an educational prototype, not a
+            recruiting service or a scientifically validated prediction of college or NFL success. Football skill, film,
+            health, coaching, opportunity, and competition matter beyond physical measurements.</div>
+        <form id="athleteForm" class="sim-form">
+            <div class="row g-3">
+                <div class="col-md-4"><label class="form-label" for="age">Age</label><input class="form-control"
+                        type="number" min="8" max="60" id="age" required></div>
+                <div class="col-md-4"><label class="form-label" for="position">Position</label><select
+                        class="form-select" id="position">
+                        <option>QB</option>
+                        <option>RB</option>
+                        <option>WR</option>
+                        <option>TE</option>
+                        <option>OL</option>
+                        <option>DL</option>
+                        <option>LB</option>
+                        <option>CB</option>
+                        <option>S</option>
+                        <option>K</option>
+                        <option>P</option>
+                    </select></div>
+                <div class="col-md-4"><label class="form-label" for="level">Current level</label><select
+                        class="form-select" id="level">
+                        <option>New / youth</option>
+                        <option>Middle school</option>
+                        <option>High school</option>
+                        <option>College</option>
+                        <option>Adult / recreational</option>
+                        <option>Professional</option>
+                    </select></div>
+                <div class="col-md-4"><label class="form-label" for="height">Height (inches)</label><input
+                        class="form-control" type="number" min="36" max="96" step="0.1" id="height"
+                        placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="weight">Weight (lb)</label><input
+                        class="form-control" type="number" min="40" max="500" step="0.1" id="weight"
+                        placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="forty">40-yard dash (seconds)</label><input
+                        class="form-control" type="number" min="3" max="20" step="0.01" id="forty"
+                        placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="vertical">Vertical jump (inches)</label><input
+                        class="form-control" type="number" min="1" max="60" step="0.1" id="vertical"
+                        placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="broad">Broad jump (inches)</label><input
+                        class="form-control" type="number" min="12" max="180" step="0.1" id="broad"
+                        placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="bench">Bench press (reps at 225 lb)</label><input
+                        class="form-control" type="number" min="0" max="100" step="1" id="bench" placeholder="Optional">
+                </div>
+                <div class="col-md-4"><label class="form-label" for="squat">Squat (1-rep max, lb)</label><input
+                        class="form-control" type="number" min="0" max="1200" id="squat" placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="shuttle">20-yard shuttle (seconds)</label><input
+                        class="form-control" type="number" min="2" max="30" step="0.01" id="shuttle"
+                        placeholder="Optional"></div>
+                <div class="col-md-4"><label class="form-label" for="experience">Years playing organized
+                        football</label><input class="form-control" type="number" min="0" max="50" id="experience"
+                        placeholder="Optional"></div>
+                <div class="col-12"><label class="form-label" for="skills">Football strengths / skills
+                        (optional)</label><textarea class="form-control" id="skills" rows="2"
+                        placeholder="Examples: route running, tackling, throwing accuracy, blocking, field vision..."></textarea>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-2"><button class="btn btn-gold" type="submit">Evaluate my
+                        profile</button><button class="btn btn-outline-secondary" type="reset" id="reset">Clear</button>
+                </div>
+            </div>
+        </form>
+        <section id="results" class="results-panel mt-4" hidden aria-live="polite">
+            <p class="eyebrow">YOUR PROFILE</p>
+            <h2 id="resultTitle"></h2>
+            <p id="resultIntro"></p>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mini-panel h-100">
+                        <h3>Athletic profile</h3>
+                        <div id="athleticScore" class="score"></div>
+                        <p id="athleticDetail" class="mb-0"></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mini-panel h-100">
+                        <h3>Football development</h3>
+                        <div id="footballScore" class="score"></div>
+                        <p id="footballDetail" class="mb-0"></p>
+                    </div>
+                </div>
+            </div>
+            <h3 class="mt-4">What to focus on next</h3>
+            <ul id="focusList"></ul>
+            <p class="small text-muted" id="confidence"></p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container"><a href="index.html">Return to home</a></div>
+    </footer>
+    <script src="assets/simulator.js"></script>
+</body>
+
+</html>
